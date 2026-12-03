@@ -1,0 +1,920 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 635,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 4,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "11.5.1",
+      "repeat": "es_direct_mon",
+      "repeatDirection": "h",
+      "targets": [
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "-- Dashboard --"
+          },
+          "panelId": 1,
+          "refId": "A",
+          "withTransforms": true
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "-- Dashboard --"
+          },
+          "hide": false,
+          "panelId": 3,
+          "refId": "B",
+          "withTransforms": true
+        }
+      ],
+      "title": "Updates for the cluster: ${es_direct_mon:text}",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "disabled": true,
+          "id": "filterByValue",
+          "options": {
+            "filters": [
+              {
+                "config": {
+                  "id": "lower",
+                  "options": {
+                    "value": 0
+                  }
+                },
+                "fieldName": "needs_upgrade"
+              }
+            ],
+            "match": "any",
+            "type": "include"
+          }
+        },
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "Type": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "needs_upgrade": {
+                "aggregations": [
+                  "count"
+                ],
+                "operation": "aggregate"
+              }
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 10
+      },
+      "id": 2,
+      "panels": [],
+      "repeat": "es_direct_mon",
+      "title": "Cluster: ${es_direct_mon:text}",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "center",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Type A"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Upgrade"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "from": -9999999,
+                      "result": {
+                        "color": "red",
+                        "index": 0,
+                        "text": "UPGRADE REQUIRED"
+                      },
+                      "to": -1
+                    },
+                    "type": "range"
+                  },
+                  {
+                    "options": {
+                      "from": 0,
+                      "result": {
+                        "color": "green",
+                        "index": 1,
+                        "text": "UP TO DATE"
+                      },
+                      "to": 999999
+                    },
+                    "type": "range"
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 140
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Upgrade cluster",
+                    "url": "/a/dbeast-dbeastmonitor-app/add-new-cluster-page/add-new-cluster-panel"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Currect version"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 125
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Min compatible version"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 186
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 11
+      },
+      "id": 1,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "frameIndex": 1,
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "11.5.1",
+      "targets": [
+        {
+          "cacheDurationSeconds": 18000,
+          "datasource": {
+            "type": "dbeast-grafanaapi-datasource",
+            "uid": "dbeast-grafanaapi-datasource"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.elasticsearch_component_templates[*].name",
+              "name": "Name"
+            },
+            {
+              "jsonPath": "$.elasticsearch_component_templates[*].min_compatible_version",
+              "language": "jsonpath",
+              "name": "min_compatible_version"
+            },
+            {
+              "jsonPath": "$.elasticsearch_component_templates[*].min_compatible_version_int",
+              "language": "jsonpath",
+              "name": "min_compatible_version_int"
+            },
+            {
+              "jsonPath": "$.elasticsearch_component_templates[*].($exists(type) ? dbeast_version: \"ES Component Template\")",
+              "language": "jsonata",
+              "name": "Type"
+            }
+          ],
+          "params": [],
+          "refId": "A",
+          "urlPath": "/api/plugins/dbeast-dbeastmonitor-app/resources/versions"
+        },
+        {
+          "cacheDurationSeconds": 300,
+          "datasource": {
+            "type": "marcusolsson-json-datasource",
+            "uid": "${es_direct_mon}"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.component_templates[*].name",
+              "name": "Name"
+            },
+            {
+              "jsonPath": "$.component_templates[*].component_template._meta.($exists(dbeast_version) ? dbeast_version : \"0.0.0\")",
+              "language": "jsonata",
+              "name": "current_version"
+            },
+            {
+              "jsonPath": "$.component_templates[*].component_template._meta.($exists(dbeast_version_int) ? dbeast_version : 0)",
+              "language": "jsonata",
+              "name": "current_version_int"
+            }
+          ],
+          "hide": false,
+          "method": "GET",
+          "queryParams": "",
+          "refId": "B",
+          "urlPath": "/_component_template/dbeast*?filter_path=component_templates.name,component_templates.component_template._meta"
+        }
+      ],
+      "title": "ES component templates for the cluster: ${es_direct_mon:text}",
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "Name",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "upgrade_required",
+            "mode": "reduceRow",
+            "reduce": {
+              "include": [
+                "min_compatible_version_int A",
+                "current_version_int B"
+              ],
+              "reducer": "diff"
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "current_version_int B": true,
+              "min_compatible_version_int A": true
+            },
+            "includeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "current_version B": "Currect version",
+              "min_compatible_version A": "Min compatible version",
+              "needs_upgrade": "Upgrade",
+              "upgrade_required": "Upgrade"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "center",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Type A"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Upgrade"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "from": -9999999,
+                      "result": {
+                        "color": "red",
+                        "index": 0,
+                        "text": "UPGRADE REQUIRED"
+                      },
+                      "to": -1
+                    },
+                    "type": "range"
+                  },
+                  {
+                    "options": {
+                      "from": 0,
+                      "result": {
+                        "color": "green",
+                        "index": 1,
+                        "text": "UP TO DATE"
+                      },
+                      "to": 999999
+                    },
+                    "type": "range"
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 140
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Upgrade cluster",
+                    "url": "/a/dbeast-dbeastmonitor-app/add-new-cluster-page/add-new-cluster-panel"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Currect version"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 125
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Min compatible version"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 186
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 295
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 66
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "min_compatible_version_int"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 97
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "min_compatible_version"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 301
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 19
+      },
+      "id": 5,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "frameIndex": 0,
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "11.5.1",
+      "targets": [
+        {
+          "cacheDurationSeconds": 18000,
+          "datasource": {
+            "type": "dbeast-grafanaapi-datasource",
+            "uid": "dbeast-grafanaapi-datasource"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.elasticsearch_index_templates[*].name",
+              "name": "grafana_name"
+            },
+            {
+              "jsonPath": "$.elasticsearch_index_templates[*].min_compatible_version",
+              "language": "jsonpath",
+              "name": "min_compatible_version"
+            },
+            {
+              "jsonPath": "$.elasticsearch_index_templates[*].min_compatible_version_int",
+              "language": "jsonpath",
+              "name": "min_compatible_version_int"
+            },
+            {
+              "jsonPath": "$.elasticsearch_index_templates[*].($exists(type) ? dbeast_version: \"ES Component Template\")",
+              "language": "jsonata",
+              "name": "Type"
+            }
+          ],
+          "params": [],
+          "refId": "A",
+          "urlPath": "/api/plugins/dbeast-dbeastmonitor-app/resources/versions"
+        },
+        {
+          "body": "{\r\n  \"query\": {\r\n    \"bool\": {\r\n      \"filter\": [\r\n        {\r\n          \"term\": {\r\n            \"elasticsearch.cluster.id\": {\r\n              \"value\": \"DmIwtv1tTiixMJxaoHJY3Q\"\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"range\": {\r\n            \"@timestamp\": {\r\n              \"gte\": \"now-10m\"\r\n            }\r\n          }\r\n        }\r\n      ]\r\n    }\r\n  },\r\n  \"aggs\": {\r\n    \"max_version\": {\r\n      \"max\": {\r\n        \"field\": \"dbeast.version\",\r\n        \"missing\": 0\r\n      }\r\n    }\r\n  }\r\n}",
+          "cacheDurationSeconds": 60,
+          "datasource": {
+            "type": "marcusolsson-json-datasource",
+            "uid": "${es_direct_mon}"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.aggregations.max_version.value",
+              "language": "jsonata",
+              "name": "current_version_int"
+            },
+            {
+              "jsonPath": "$.($exists(type)? type : \"dbeast-mon-tsds-es-index-stats\")",
+              "language": "jsonata",
+              "name": "Name"
+            }
+          ],
+          "hide": false,
+          "method": "POST",
+          "queryParams": "",
+          "refId": "B",
+          "urlPath": "/dbeast-mon-tsds-es-index-stats/_search"
+        }
+      ],
+      "title": "ES data for the cluster: ${es_direct_mon:text}",
+      "transformations": [
+        {
+          "filter": {
+            "id": "byRefId",
+            "options": "/^(?:A)$/"
+          },
+          "id": "extractFields",
+          "options": {
+            "delimiter": ",",
+            "format": "regexp",
+            "regExp": "/(?<Name>.+?)(?:-(?:historical-)?template)$/",
+            "source": "grafana_name"
+          }
+        },
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "Name",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "upgrade_required",
+            "mode": "reduceRow",
+            "reduce": {
+              "include": [
+                "min_compatible_version_int A",
+                "current_version_int B"
+              ],
+              "reducer": "diff"
+            }
+          }
+        },
+        {
+          "disabled": true,
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "current_version_int B": true,
+              "min_compatible_version_int A": true
+            },
+            "includeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "current_version B": "Currect version",
+              "min_compatible_version A": "Min compatible version",
+              "needs_upgrade": "Upgrade",
+              "upgrade_required": "Upgrade"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 27
+      },
+      "id": 3,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "frameIndex": 1,
+        "showHeader": true
+      },
+      "pluginVersion": "11.5.1",
+      "targets": [
+        {
+          "cacheDurationSeconds": 18000,
+          "datasource": {
+            "type": "dbeast-grafanaapi-datasource",
+            "uid": "dbeast-grafanaapi-datasource"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.elasticsearch_index_templates[*].name",
+              "name": "Name"
+            },
+            {
+              "jsonPath": "$.elasticsearch_index_templates[*].min_compatible_version",
+              "language": "jsonpath",
+              "name": "min_compatible_version"
+            },
+            {
+              "jsonPath": "$.elasticsearch_index_templates[*].min_compatible_version_int",
+              "language": "jsonpath",
+              "name": "min_compatible_version_int"
+            },
+            {
+              "jsonPath": "$.elasticsearch_index_templates[*].($exists(type) ? dbeast_version: \"ES Index Template\")",
+              "language": "jsonata",
+              "name": "Type"
+            }
+          ],
+          "params": [],
+          "refId": "A",
+          "urlPath": "/api/plugins/dbeast-dbeastmonitor-app/resources/versions"
+        },
+        {
+          "cacheDurationSeconds": 300,
+          "datasource": {
+            "type": "marcusolsson-json-datasource",
+            "uid": "${es_direct_mon}"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.index_templates[*].name",
+              "name": "Name"
+            },
+            {
+              "jsonPath": "$.index_templates[*].index_template._meta.($exists(dbeast_version) ? dbeast_version : \"0.0.0\")",
+              "language": "jsonata",
+              "name": "current_version"
+            },
+            {
+              "jsonPath": "$.index_templates[*].index_template._meta.($exists(dbeast_version_int) ? dbeast_version : 0)",
+              "language": "jsonata",
+              "name": "current_version_int"
+            }
+          ],
+          "hide": false,
+          "method": "GET",
+          "queryParams": "",
+          "refId": "B",
+          "urlPath": "/_index_template/dbeast*?filter_path=index_templates.name,index_templates.index_template._meta"
+        }
+      ],
+      "title": "ES index templates for the cluster: ${es_direct_mon:text}",
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "Name",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "needs_upgrade",
+            "mode": "reduceRow",
+            "reduce": {
+              "include": [
+                "min_compatible_version_int A",
+                "current_version_int B"
+              ],
+              "reducer": "diff"
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "current_version_int B": true,
+              "min_compatible_version_int A": true
+            },
+            "includeByName": {},
+            "indexByName": {},
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "preload": false,
+  "refresh": "",
+  "schemaVersion": 40,
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allowCustomValue": false,
+        "current": {
+          "text": [
+            "Elasticsearch-direct-mon--1c91ee24c2bd4d3696f9b8df736b286c--O9YQKLtoTmShC09R-7LU0A"
+          ],
+          "value": [
+            "eg0ak6ncz6x34f"
+          ]
+        },
+        "includeAll": true,
+        "label": "ES direct mon",
+        "multi": true,
+        "name": "es_direct_mon",
+        "options": [],
+        "query": "marcusolsson-json-datasource",
+        "refresh": 1,
+        "regex": "/Elasticsearch-direct-mon--(.*)--(.*)/",
+        "type": "datasource"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "DBeast celf monitor Dev",
+  "uid": "fg65cgg0omio0f",
+  "version": 23,
+  "weekStart": ""
+}

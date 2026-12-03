@@ -9,6 +9,8 @@ import (
 	"github.com/grafana/grafana-plugin-sdk-go/build/buildinfo"
 )
 
+//TODO Add index list to the versions
+
 var NewCluster Project
 var ESFirstIndicesTemplatesMap = make(map[string]string)
 var ESILMTemplatesMap = make(map[string]string)
