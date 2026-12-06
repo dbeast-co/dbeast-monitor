@@ -412,15 +412,17 @@
       "type": "table"
     },
     {
-      "datasource": {
-        "type": "datasource",
-        "uid": "-- Mixed --"
+      "id": 5,
+      "type": "table",
+      "title": "ES data for the cluster: ${es_direct_mon:text}",
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "h": 8,
+        "w": 24
       },
       "fieldConfig": {
         "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
           "custom": {
             "align": "center",
             "cellOptions": {
@@ -441,6 +443,9 @@
                 "value": 80
               }
             ]
+          },
+          "color": {
+            "mode": "thresholds"
           }
         },
         "overrides": [
@@ -587,101 +592,7 @@
           }
         ]
       },
-      "gridPos": {
-        "h": 8,
-        "w": 24,
-        "x": 0,
-        "y": 19
-      },
-      "id": 5,
-      "options": {
-        "cellHeight": "sm",
-        "footer": {
-          "countRows": false,
-          "fields": "",
-          "reducer": [
-            "sum"
-          ],
-          "show": false
-        },
-        "frameIndex": 0,
-        "showHeader": true,
-        "sortBy": []
-      },
-      "pluginVersion": "11.5.1",
-      "targets": [
-        {
-          "cacheDurationSeconds": 18000,
-          "datasource": {
-            "type": "dbeast-grafanaapi-datasource",
-            "uid": "dbeast-grafanaapi-datasource"
-          },
-          "fields": [
-            {
-              "jsonPath": "$.elasticsearch_index_templates[*].name",
-              "name": "grafana_name"
-            },
-            {
-              "jsonPath": "$.elasticsearch_index_templates[*].min_compatible_version",
-              "language": "jsonpath",
-              "name": "min_compatible_version"
-            },
-            {
-              "jsonPath": "$.elasticsearch_index_templates[*].min_compatible_version_int",
-              "language": "jsonpath",
-              "name": "min_compatible_version_int"
-            },
-            {
-              "jsonPath": "$.elasticsearch_index_templates[*].($exists(type) ? dbeast_version: \"ES Component Template\")",
-              "language": "jsonata",
-              "name": "Type"
-            }
-          ],
-          "params": [],
-          "refId": "A",
-          "urlPath": "/api/plugins/dbeast-dbeastmonitor-app/resources/versions"
-        },
-        {
-          "body": "{\r\n  \"query\": {\r\n    \"bool\": {\r\n      \"filter\": [\r\n        {\r\n          \"term\": {\r\n            \"elasticsearch.cluster.id\": {\r\n              \"value\": \"DmIwtv1tTiixMJxaoHJY3Q\"\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"range\": {\r\n            \"@timestamp\": {\r\n              \"gte\": \"now-10m\"\r\n            }\r\n          }\r\n        }\r\n      ]\r\n    }\r\n  },\r\n  \"aggs\": {\r\n    \"max_version\": {\r\n      \"max\": {\r\n        \"field\": \"dbeast.version\",\r\n        \"missing\": 0\r\n      }\r\n    }\r\n  }\r\n}",
-          "cacheDurationSeconds": 60,
-          "datasource": {
-            "type": "marcusolsson-json-datasource",
-            "uid": "${es_direct_mon}"
-          },
-          "fields": [
-            {
-              "jsonPath": "$.aggregations.max_version.value",
-              "language": "jsonata",
-              "name": "current_version_int"
-            },
-            {
-              "jsonPath": "$.($exists(type)? type : \"dbeast-mon-tsds-es-index-stats\")",
-              "language": "jsonata",
-              "name": "Name"
-            }
-          ],
-          "hide": false,
-          "method": "POST",
-          "queryParams": "",
-          "refId": "B",
-          "urlPath": "/dbeast-mon-tsds-es-index-stats/_search"
-        }
-      ],
-      "title": "ES data for the cluster: ${es_direct_mon:text}",
       "transformations": [
-        {
-          "filter": {
-            "id": "byRefId",
-            "options": "/^(?:A)$/"
-          },
-          "id": "extractFields",
-          "options": {
-            "delimiter": ",",
-            "format": "regexp",
-            "regExp": "/(?<Name>.+?)(?:-(?:historical-)?template)$/",
-            "source": "grafana_name"
-          }
-        },
         {
           "id": "joinByField",
           "options": {
@@ -690,6 +601,7 @@
           }
         },
         {
+          "disabled": true,
           "id": "calculateField",
           "options": {
             "alias": "upgrade_required",
@@ -722,7 +634,408 @@
           }
         }
       ],
-      "type": "table"
+      "pluginVersion": "11.5.1",
+      "targets": [
+        {
+          "cacheDurationSeconds": 18000,
+          "datasource": {
+            "type": "dbeast-grafanaapi-datasource",
+            "uid": "dbeast-grafanaapi-datasource"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.elasticsearch_index_list[*].name",
+              "name": "Name"
+            },
+            {
+              "jsonPath": "$.elasticsearch_index_list[*].min_compatible_version",
+              "language": "jsonpath",
+              "name": "min_compatible_version"
+            },
+            {
+              "jsonPath": "$.elasticsearch_index_list[*].min_compatible_version_int",
+              "language": "jsonpath",
+              "name": "min_compatible_version_int"
+            },
+            {
+              "jsonPath": "$.elasticsearch_index_list[*].($exists(type) ? dbeast_version: \"ES Component Template\")",
+              "language": "jsonata",
+              "name": "Type"
+            }
+          ],
+          "params": [],
+          "refId": "A",
+          "urlPath": "/api/plugins/dbeast-dbeastmonitor-app/resources/versions"
+        },
+        {
+          "body": "{\r\n  \"query\": {\r\n    \"bool\": {\r\n      \"filter\": [\r\n        {\r\n          \"term\": {\r\n            \"elasticsearch.cluster.id\": {\r\n              \"value\": \"DmIwtv1tTiixMJxaoHJY3Q\"\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"range\": {\r\n            \"@timestamp\": {\r\n              \"gte\": \"now-10m\"\r\n            }\r\n          }\r\n        }\r\n      ]\r\n    }\r\n  },\r\n  \"aggs\": {\r\n    \"max_version\": {\r\n      \"max\": {\r\n        \"field\": \"dbeast.version\",\r\n        \"missing\": 0\r\n      }\r\n    }\r\n  }\r\n}",
+          "cacheDurationSeconds": 60,
+          "datasource": {
+            "type": "marcusolsson-json-datasource",
+            "uid": "${es_direct_mon}"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.aggregations.max_version.value",
+              "language": "jsonata",
+              "name": "current_version_int"
+            },
+            {
+              "jsonPath": "$.($exists(type)? type : \"dbeast-mon-tsds-es-index-stats\")",
+              "language": "jsonata",
+              "name": "Name"
+            }
+          ],
+          "hide": false,
+          "method": "POST",
+          "queryParams": "",
+          "refId": "B",
+          "urlPath": "/dbeast-mon-tsds-es-index-stats/_search"
+        },
+        {
+          "body": "{\r\n  \"query\": {\r\n    \"bool\": {\r\n      \"filter\": [\r\n        {\r\n          \"term\": {\r\n            \"elasticsearch.cluster.id\": {\r\n              \"value\": \"DmIwtv1tTiixMJxaoHJY3Q\"\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"range\": {\r\n            \"@timestamp\": {\r\n              \"gte\": \"now-10m\"\r\n            }\r\n          }\r\n        }\r\n      ]\r\n    }\r\n  },\r\n  \"aggs\": {\r\n    \"max_version\": {\r\n      \"max\": {\r\n        \"field\": \"dbeast.version\",\r\n        \"missing\": 0\r\n      }\r\n    }\r\n  }\r\n}",
+          "cacheDurationSeconds": 60,
+          "datasource": {
+            "type": "marcusolsson-json-datasource",
+            "uid": "${es_direct_mon}"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.aggregations.max_version.value",
+              "language": "jsonata",
+              "name": "current_version_int"
+            },
+            {
+              "jsonPath": "$.($exists(type)? type : \"dbeast-mon-tsds-logstash-metrics\")",
+              "language": "jsonata",
+              "name": "Name"
+            }
+          ],
+          "hide": false,
+          "method": "POST",
+          "queryParams": "",
+          "refId": "C",
+          "urlPath": "/dbeast-mon-tsds-logstash-metrics/_search"
+        },
+        {
+          "body": "{\r\n  \"query\": {\r\n    \"bool\": {\r\n      \"filter\": [\r\n        {\r\n          \"term\": {\r\n            \"elasticsearch.cluster.id\": {\r\n              \"value\": \"DmIwtv1tTiixMJxaoHJY3Q\"\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"range\": {\r\n            \"@timestamp\": {\r\n              \"gte\": \"now-10m\"\r\n            }\r\n          }\r\n        }\r\n      ]\r\n    }\r\n  },\r\n  \"aggs\": {\r\n    \"max_version\": {\r\n      \"max\": {\r\n        \"field\": \"dbeast.version\",\r\n        \"missing\": 0\r\n      }\r\n    }\r\n  }\r\n}",
+          "cacheDurationSeconds": 60,
+          "datasource": {
+            "type": "marcusolsson-json-datasource",
+            "uid": "${es_direct_mon}"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.aggregations.max_version.value",
+              "language": "jsonata",
+              "name": "current_version_int"
+            },
+            {
+              "jsonPath": "$.($exists(type)? type : \"dbeast-mon-tsds-es-shards-stats\")",
+              "language": "jsonata",
+              "name": "Name"
+            }
+          ],
+          "hide": false,
+          "method": "POST",
+          "queryParams": "",
+          "refId": "D",
+          "urlPath": "/dbeast-mon-tsds-es-shards-stats/_search"
+        },
+        {
+          "body": "{\r\n  \"query\": {\r\n    \"bool\": {\r\n      \"filter\": [\r\n        {\r\n          \"term\": {\r\n            \"elasticsearch.cluster.id\": {\r\n              \"value\": \"DmIwtv1tTiixMJxaoHJY3Q\"\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"range\": {\r\n            \"@timestamp\": {\r\n              \"gte\": \"now-10m\"\r\n            }\r\n          }\r\n        }\r\n      ]\r\n    }\r\n  },\r\n  \"aggs\": {\r\n    \"max_version\": {\r\n      \"max\": {\r\n        \"field\": \"dbeast.version\",\r\n        \"missing\": 0\r\n      }\r\n    }\r\n  }\r\n}",
+          "cacheDurationSeconds": 60,
+          "datasource": {
+            "type": "marcusolsson-json-datasource",
+            "uid": "${es_direct_mon}"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.aggregations.max_version.value",
+              "language": "jsonata",
+              "name": "current_version_int"
+            },
+            {
+              "jsonPath": "$.($exists(type)? type : \"dbeast-mon-index-es-tasks\")",
+              "language": "jsonata",
+              "name": "Name"
+            }
+          ],
+          "hide": false,
+          "method": "POST",
+          "queryParams": "",
+          "refId": "E",
+          "urlPath": "/dbeast-mon-index-es-tasks/_search"
+        },
+        {
+          "body": "{\r\n  \"query\": {\r\n    \"bool\": {\r\n      \"filter\": [\r\n        {\r\n          \"term\": {\r\n            \"elasticsearch.cluster.id\": {\r\n              \"value\": \"DmIwtv1tTiixMJxaoHJY3Q\"\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"range\": {\r\n            \"@timestamp\": {\r\n              \"gte\": \"now-10m\"\r\n            }\r\n          }\r\n        }\r\n      ]\r\n    }\r\n  },\r\n  \"aggs\": {\r\n    \"max_version\": {\r\n      \"max\": {\r\n        \"field\": \"dbeast.version\",\r\n        \"missing\": 0\r\n      }\r\n    }\r\n  }\r\n}",
+          "cacheDurationSeconds": 60,
+          "datasource": {
+            "type": "marcusolsson-json-datasource",
+            "uid": "${es_direct_mon}"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.aggregations.max_version.value",
+              "language": "jsonata",
+              "name": "current_version_int"
+            },
+            {
+              "jsonPath": "$.($exists(type)? type : \"dbeast-mon-tsds-es-ingest_pipelines\")",
+              "language": "jsonata",
+              "name": "Name"
+            }
+          ],
+          "hide": false,
+          "method": "POST",
+          "queryParams": "",
+          "refId": "F",
+          "urlPath": "/dbeast-mon-tsds-es-ingest_pipelines/_search"
+        },
+        {
+          "body": "{\r\n  \"query\": {\r\n    \"bool\": {\r\n      \"filter\": [\r\n        {\r\n          \"term\": {\r\n            \"elasticsearch.cluster.id\": {\r\n              \"value\": \"DmIwtv1tTiixMJxaoHJY3Q\"\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"range\": {\r\n            \"@timestamp\": {\r\n              \"gte\": \"now-10m\"\r\n            }\r\n          }\r\n        }\r\n      ]\r\n    }\r\n  },\r\n  \"aggs\": {\r\n    \"max_version\": {\r\n      \"max\": {\r\n        \"field\": \"dbeast.version\",\r\n        \"missing\": 0\r\n      }\r\n    }\r\n  }\r\n}",
+          "cacheDurationSeconds": 60,
+          "datasource": {
+            "type": "marcusolsson-json-datasource",
+            "uid": "${es_direct_mon}"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.aggregations.max_version.value",
+              "language": "jsonata",
+              "name": "current_version_int"
+            },
+            {
+              "jsonPath": "$.($exists(type)? type : \"dbeast-mon-tsds-es-thread_pools\")",
+              "language": "jsonata",
+              "name": "Name"
+            }
+          ],
+          "hide": false,
+          "method": "POST",
+          "queryParams": "",
+          "refId": "G",
+          "urlPath": "/dbeast-mon-tsds-es-thread_pools/_search"
+        },
+        {
+          "body": "{\r\n  \"query\": {\r\n    \"bool\": {\r\n      \"filter\": [\r\n        {\r\n          \"term\": {\r\n            \"elasticsearch.cluster.id\": {\r\n              \"value\": \"DmIwtv1tTiixMJxaoHJY3Q\"\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"range\": {\r\n            \"@timestamp\": {\r\n              \"gte\": \"now-10m\"\r\n            }\r\n          }\r\n        }\r\n      ]\r\n    }\r\n  },\r\n  \"aggs\": {\r\n    \"max_version\": {\r\n      \"max\": {\r\n        \"field\": \"dbeast.version\",\r\n        \"missing\": 0\r\n      }\r\n    }\r\n  }\r\n}",
+          "cacheDurationSeconds": 60,
+          "datasource": {
+            "type": "marcusolsson-json-datasource",
+            "uid": "${es_direct_mon}"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.aggregations.max_version.value",
+              "language": "jsonata",
+              "name": "current_version_int"
+            },
+            {
+              "jsonPath": "$.($exists(type)? type : \"dbeast-mon-ds-logstash-logs\")",
+              "language": "jsonata",
+              "name": "Name"
+            }
+          ],
+          "hide": false,
+          "method": "POST",
+          "queryParams": "",
+          "refId": "H",
+          "urlPath": "/dbeast-mon-ds-logstash-logs/_search"
+        },
+        {
+          "body": "{\r\n  \"query\": {\r\n    \"bool\": {\r\n      \"filter\": [\r\n        {\r\n          \"term\": {\r\n            \"elasticsearch.cluster.id\": {\r\n              \"value\": \"DmIwtv1tTiixMJxaoHJY3Q\"\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"range\": {\r\n            \"@timestamp\": {\r\n              \"gte\": \"now-10m\"\r\n            }\r\n          }\r\n        }\r\n      ]\r\n    }\r\n  },\r\n  \"aggs\": {\r\n    \"max_version\": {\r\n      \"max\": {\r\n        \"field\": \"dbeast.version\",\r\n        \"missing\": 0\r\n      }\r\n    }\r\n  }\r\n}",
+          "cacheDurationSeconds": 60,
+          "datasource": {
+            "type": "marcusolsson-json-datasource",
+            "uid": "${es_direct_mon}"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.aggregations.max_version.value",
+              "language": "jsonata",
+              "name": "current_version_int"
+            },
+            {
+              "jsonPath": "$.($exists(type)? type : \"dbeast-mon-index-corrupted-data\")",
+              "language": "jsonata",
+              "name": "Name"
+            }
+          ],
+          "hide": false,
+          "method": "POST",
+          "queryParams": "",
+          "refId": "I",
+          "urlPath": "/dbeast-mon-index-corrupted-data/_search"
+        },
+        {
+          "body": "{\r\n  \"query\": {\r\n    \"bool\": {\r\n      \"filter\": [\r\n        {\r\n          \"term\": {\r\n            \"elasticsearch.cluster.id\": {\r\n              \"value\": \"DmIwtv1tTiixMJxaoHJY3Q\"\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"range\": {\r\n            \"@timestamp\": {\r\n              \"gte\": \"now-10m\"\r\n            }\r\n          }\r\n        }\r\n      ]\r\n    }\r\n  },\r\n  \"aggs\": {\r\n    \"max_version\": {\r\n      \"max\": {\r\n        \"field\": \"dbeast.version\",\r\n        \"missing\": 0\r\n      }\r\n    }\r\n  }\r\n}",
+          "cacheDurationSeconds": 60,
+          "datasource": {
+            "type": "marcusolsson-json-datasource",
+            "uid": "${es_direct_mon}"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.aggregations.max_version.value",
+              "language": "jsonata",
+              "name": "current_version_int"
+            },
+            {
+              "jsonPath": "$.($exists(type)? type : \"dbeast-mon-index-es-index-stats-status\")",
+              "language": "jsonata",
+              "name": "Name"
+            }
+          ],
+          "hide": false,
+          "method": "POST",
+          "queryParams": "",
+          "refId": "J",
+          "urlPath": "/dbeast-mon-index-es-index-stats-status/_search"
+        },
+        {
+          "body": "{\r\n  \"query\": {\r\n    \"bool\": {\r\n      \"filter\": [\r\n        {\r\n          \"term\": {\r\n            \"elasticsearch.cluster.id\": {\r\n              \"value\": \"DmIwtv1tTiixMJxaoHJY3Q\"\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"range\": {\r\n            \"@timestamp\": {\r\n              \"gte\": \"now-10m\"\r\n            }\r\n          }\r\n        }\r\n      ]\r\n    }\r\n  },\r\n  \"aggs\": {\r\n    \"max_version\": {\r\n      \"max\": {\r\n        \"field\": \"dbeast.version\",\r\n        \"missing\": 0\r\n      }\r\n    }\r\n  }\r\n}",
+          "cacheDurationSeconds": 60,
+          "datasource": {
+            "type": "marcusolsson-json-datasource",
+            "uid": "${es_direct_mon}"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.aggregations.max_version.value",
+              "language": "jsonata",
+              "name": "current_version_int"
+            },
+            {
+              "jsonPath": "$.($exists(type)? type : \"dbeast-mon-index-es-ingest_pipelines-status\")",
+              "language": "jsonata",
+              "name": "Name"
+            }
+          ],
+          "hide": false,
+          "method": "POST",
+          "queryParams": "",
+          "refId": "K",
+          "urlPath": "/dbeast-mon-index-es-ingest_pipelines-status/_search"
+        },
+        {
+          "body": "{\r\n  \"query\": {\r\n    \"bool\": {\r\n      \"filter\": [\r\n        {\r\n          \"term\": {\r\n            \"elasticsearch.cluster.id\": {\r\n              \"value\": \"DmIwtv1tTiixMJxaoHJY3Q\"\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"range\": {\r\n            \"@timestamp\": {\r\n              \"gte\": \"now-10m\"\r\n            }\r\n          }\r\n        }\r\n      ]\r\n    }\r\n  },\r\n  \"aggs\": {\r\n    \"max_version\": {\r\n      \"max\": {\r\n        \"field\": \"dbeast.version\",\r\n        \"missing\": 0\r\n      }\r\n    }\r\n  }\r\n}",
+          "cacheDurationSeconds": 60,
+          "datasource": {
+            "type": "marcusolsson-json-datasource",
+            "uid": "${es_direct_mon}"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.aggregations.max_version.value",
+              "language": "jsonata",
+              "name": "current_version_int"
+            },
+            {
+              "jsonPath": "$.($exists(type)? type : \"dbeast-mon-index-es-shards-stats-status\")",
+              "language": "jsonata",
+              "name": "Name"
+            }
+          ],
+          "hide": false,
+          "method": "POST",
+          "queryParams": "",
+          "refId": "L",
+          "urlPath": "/dbeast-mon-index-es-shards-stats-status/_search"
+        },
+        {
+          "body": "{\r\n  \"query\": {\r\n    \"bool\": {\r\n      \"filter\": [\r\n        {\r\n          \"term\": {\r\n            \"elasticsearch.cluster.id\": {\r\n              \"value\": \"DmIwtv1tTiixMJxaoHJY3Q\"\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"range\": {\r\n            \"@timestamp\": {\r\n              \"gte\": \"now-10m\"\r\n            }\r\n          }\r\n        }\r\n      ]\r\n    }\r\n  },\r\n  \"aggs\": {\r\n    \"max_version\": {\r\n      \"max\": {\r\n        \"field\": \"dbeast.version\",\r\n        \"missing\": 0\r\n      }\r\n    }\r\n  }\r\n}",
+          "cacheDurationSeconds": 60,
+          "datasource": {
+            "type": "marcusolsson-json-datasource",
+            "uid": "${es_direct_mon}"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.aggregations.max_version.value",
+              "language": "jsonata",
+              "name": "current_version_int"
+            },
+            {
+              "jsonPath": "$.($exists(type)? type : \"dbeast-mon-index-es-thread_pools-status\")",
+              "language": "jsonata",
+              "name": "Name"
+            }
+          ],
+          "hide": false,
+          "method": "POST",
+          "queryParams": "",
+          "refId": "M",
+          "urlPath": "/dbeast-mon-index-es-thread_pools-status/_search"
+        },
+        {
+          "body": "{\r\n  \"query\": {\r\n    \"bool\": {\r\n      \"filter\": [\r\n        {\r\n          \"term\": {\r\n            \"elasticsearch.cluster.id\": {\r\n              \"value\": \"DmIwtv1tTiixMJxaoHJY3Q\"\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"range\": {\r\n            \"@timestamp\": {\r\n              \"gte\": \"now-10m\"\r\n            }\r\n          }\r\n        }\r\n      ]\r\n    }\r\n  },\r\n  \"aggs\": {\r\n    \"max_version\": {\r\n      \"max\": {\r\n        \"field\": \"dbeast.version\",\r\n        \"missing\": 0\r\n      }\r\n    }\r\n  }\r\n}",
+          "cacheDurationSeconds": 60,
+          "datasource": {
+            "type": "marcusolsson-json-datasource",
+            "uid": "${es_direct_mon}"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.aggregations.max_version.value",
+              "language": "jsonata",
+              "name": "current_version_int"
+            },
+            {
+              "jsonPath": "$.($exists(type)? type : \"dbeast-mon-index-logstash-logs-pipelines-ports-status\")",
+              "language": "jsonata",
+              "name": "Name"
+            }
+          ],
+          "hide": false,
+          "method": "POST",
+          "queryParams": "",
+          "refId": "N",
+          "urlPath": "/dbeast-mon-index-logstash-logs-pipelines-ports-status/_search"
+        },
+        {
+          "body": "{\r\n  \"query\": {\r\n    \"bool\": {\r\n      \"filter\": [\r\n        {\r\n          \"term\": {\r\n            \"elasticsearch.cluster.id\": {\r\n              \"value\": \"DmIwtv1tTiixMJxaoHJY3Q\"\r\n            }\r\n          }\r\n        },\r\n        {\r\n          \"range\": {\r\n            \"@timestamp\": {\r\n              \"gte\": \"now-10m\"\r\n            }\r\n          }\r\n        }\r\n      ]\r\n    }\r\n  },\r\n  \"aggs\": {\r\n    \"max_version\": {\r\n      \"max\": {\r\n        \"field\": \"dbeast.version\",\r\n        \"missing\": 0\r\n      }\r\n    }\r\n  }\r\n}",
+          "cacheDurationSeconds": 60,
+          "datasource": {
+            "type": "marcusolsson-json-datasource",
+            "uid": "${es_direct_mon}"
+          },
+          "fields": [
+            {
+              "jsonPath": "$.aggregations.max_version.value",
+              "language": "jsonata",
+              "name": "current_version_int"
+            },
+            {
+              "jsonPath": "$.($exists(type)? type : \"dbeast-mon-index-logstash-metrics-status\")",
+              "language": "jsonata",
+              "name": "Name"
+            }
+          ],
+          "hide": false,
+          "method": "POST",
+          "queryParams": "",
+          "refId": "O",
+          "urlPath": "/dbeast-mon-index-logstash-metrics-status/_search"
+        }
+      ],
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        },
+        "frameIndex": 0,
+        "sortBy": []
+      }
     },
     {
       "datasource": {
@@ -913,7 +1226,7 @@
   },
   "timepicker": {},
   "timezone": "browser",
-  "title": "DBeast celf monitor Dev",
+  "title": "DBeast self monitor Dev",
   "uid": "fg65cgg0omio0f",
   "version": 23,
   "weekStart": ""

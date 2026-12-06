@@ -64,6 +64,7 @@ type BackCompatibilityVersions struct {
 	ElasticsearchILMPolicies        []VersionObject `json:"elasticsearch_ilm_policies"`
 	ElasticsearchIndexTemplates     []VersionObject `json:"elasticsearch_index_templates"`
 	ElasticsearchComponentTemplates []VersionObject `json:"elasticsearch_component_templates"`
+	ElasticsearchIndexList          []VersionObject `json:"elasticsearch_index_list"`
 	LogstashConfigFiles             []VersionObject `json:"logstash_config_files"`
 }
 

@@ -9,8 +9,6 @@ import (
 	"github.com/grafana/grafana-plugin-sdk-go/build/buildinfo"
 )
 
-//TODO Add index list to the versions
-
 var NewCluster Project
 var ESFirstIndicesTemplatesMap = make(map[string]string)
 var ESILMTemplatesMap = make(map[string]string)
@@ -47,6 +45,13 @@ func AppendComponentTemplate(TemplateName string, TemplateContent string, minCom
 	BackCompatibilityVersionsMap.ElasticsearchComponentTemplates = append(BackCompatibilityVersionsMap.ElasticsearchComponentTemplates, version)
 
 	log.DefaultLogger.Info("Component template " + TemplateName + " added to the map successfully")
+}
+
+func AppendIndex(IndexName string, minCompatibleVersion string) {
+	version := GenerateVersionObject(IndexName, minCompatibleVersion)
+	BackCompatibilityVersionsMap.ElasticsearchIndexList = append(BackCompatibilityVersionsMap.ElasticsearchIndexList, version)
+
+	log.DefaultLogger.Info("Index " + IndexName + " added to the map successfully")
 }
 
 func AppendIndexTemplate(TemplateName string, TemplateContent string, minCompatibleVersion string) {
